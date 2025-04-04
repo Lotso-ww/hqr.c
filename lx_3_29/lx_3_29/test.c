@@ -4,7 +4,7 @@ int main()
 {
 	int max(int x, int y);
 	int a, b, c;
-	scanf_s("%d\n %d\n",&a,&b);
+	scanf_s("%d %d\n",&a,&b);
 	c = max(a, b);
 	printf("max=%d\n", c);
 	return 0;
