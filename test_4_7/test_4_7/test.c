@@ -1,5 +1,5 @@
-#define _CRT_SECURE_NO_WARNINGS
-#include<stdio.h>
+//#define _CRT_SECURE_NO_WARNINGS
+//#include<stdio.h>
 
 //int main()
 //{
@@ -12,20 +12,15 @@
 //		printf("%d是偶数", num);
 //	return 0;
 //}
-
-
-//使用条件表达式来比较两个数的大
+//
+//
 //int main()
 //{
 //	int a = 0;
 //	int b = 0;
 //	int max = 0;
 //	scanf("%d%d", &a, &b);
-//	max= (a > b ? a : b);
-//	/*if (a > b)
-//		printf("%d\n", a);
-//	else
-//		printf("%d\n", b);*/
+//	max = (a > b ? a : b);
 //	printf("max=%d\n", max);
 //	return 0;
 //}
@@ -33,6 +28,9 @@
 
 //闰年的判断
 //1.能被4整除不能被100整除 2.能被400整除
+#define _CRT_SECURE_NO_WARNINGS
+#include<stdio.h>
+
 int main()
 {
 	int year = 0;
