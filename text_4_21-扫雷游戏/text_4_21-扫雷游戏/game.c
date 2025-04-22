@@ -42,10 +42,11 @@ void printboard(char mine[ROWS][COLS], int row, int col)
 
 void setmine(char mine[ROWS][COLS], int row, int col)
 {
+	//随机布置10个雷
 	int count = EASY_COUNT;
 	while (count)
 	{
-		int x = rand() % row + 1;
+		int x = rand() % row + 1;//生成随机的坐标
 		int y = rand() % col + 1;
 		if (mine[x][y] == '0')
 		{
@@ -74,19 +75,26 @@ void findmine(char mine[ROWS][COLS], char show[ROWS][COLS], int row, int col)
 	{
 		printf("请输入要排查的坐标:");
 		scanf("%d %d", &x, &y);
-		if(x>=1 && x<=row && y>=1 && y<=col)
-		if (mine[x][y] == '1')
+		if (x >= 1 && x <= row && y >= 1 && y <= col)//判断输入的合法性
 		{
-			printf("很遗憾，你被炸死了\n");
-			printboard(mine, ROW, COL);
-			break;
-		}
-		else
-		{
-			int c = getmine(mine, x, y);
-			show[x][y] = c + '0';
-			printboard(show, ROW, COL);
-			w++;
+			if (mine[x][y] == '1')//判断是不是雷
+			{
+				printf("很遗憾，你被炸死了\n");
+				printboard(mine, ROW, COL);
+				break;
+			}
+			else if(show[x][y]=='*')
+			{
+				//统计坐标周围雷的个数
+				int c = getmine(mine, x, y);
+				show[x][y] = c + '0';//数字+‘0’变为数字字符
+				printboard(show, ROW, COL);
+				w++;
+			}
+			else
+			{
+				printf("该坐标已被查找，请重新输入\n");
+			}
 		}
 		else
 		{

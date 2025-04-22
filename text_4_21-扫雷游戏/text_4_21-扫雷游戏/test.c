@@ -13,10 +13,19 @@ void game()
 {
 	char mine[ROWS][COLS] = { 0 };
 	char show[ROWS][COLS] = { 0 };
+	//棋盘初始化
+	//mine全部初始化为0，表示还没布置好雷；
+	//show全部初始化为*，表示还没被排查；
 	initboard(mine, ROWS, COLS, '0');
 	initboard(show, ROWS, COLS, '*');
+
+	//打印棋盘9*9
 	printboard(show, ROW, COL);
+
+	//布置雷
 	setmine(mine, ROW, COL);
+
+	//排查雷
 	findmine(mine, show, ROW, COL);
 
 }
