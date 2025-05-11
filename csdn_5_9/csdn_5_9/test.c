@@ -86,23 +86,158 @@
 //}
 
 
+//#include <stdio.h>
+//int main()
+//{
+//	int arr1[] = { 1,2,3,4,5 };
+//	int arr2[] = { 2,3,4,5,6 };
+//	int arr3[] = { 3,4,5,6,7 };
+//	数组名是数组首元素的地址，类型是int*，所以可以存放在parr数组中
+//	int* parr[3] = { arr1, arr2, arr3 };
+//	int i = 0;
+//	int j = 0;
+//	for (i = 0; i < 3; i++)
+//	{
+//		for (j = 0; j < 5; j++)
+//		{
+//			printf("%d ", parr[i][j]);
+//		}
+//		printf("\n");
+//	}
+//	return 0;
+//}
+////使用形式1
+//int main()
+//{
+//	char ch = 'w';
+//	char* pc = &ch;//pc是字符指针变量
+//	return 0;
+//}
+//
+////使用形式2
+//int main()
+//{
+//	char arr[] = "abcdef";
+//	char* pc = arr;
+//	return 0;
+//}
+
+//#include <stdio.h>
+//int main()
+//{
+//	const char* pc = "abcdef";//那么这里是把⼀个字符串都放到pc指针变量里了吗？
+//	//不是的，"abcdef"是常量字符串，而pc这里存放的只是首字符a的地址
+//	printf("%c\n", *pc);//打印结果:h
+//	printf("%s\n", pc);//打印结果：hello bit.
+//	return 0;
+//}
+
 #include <stdio.h>
+//int main()
+//{
+//	char str1[] = "hello bit.";
+//	char str2[] = "hello bit.";
+//	const char* str3 = "hello bit.";
+//	const char* str4 = "hello bit.";
+//	if (str1 == str2)
+//		printf("str1 and str2 are same\n");
+//	else
+//		printf("str1 and str2 are not same\n");
+//	if (str3 == str4)
+//		printf("str3 and str4 are same\n");
+//	else
+//		printf("str3 and str4 are not same\n");
+//	return 0;
+//}
+
+
+//#include <stdio.h>
+//void test(int a[3][5], int r, int c)
+//{
+//	int i = 0;
+//	int j = 0;
+//	for (i = 0; i < r; i++)
+//	{
+//		for (j = 0; j < c; j++)
+//		{
+//			printf("%d ", a[i][j]);
+//		}
+//		printf("\n");
+//	}
+//}
+//int main()
+//{
+//	int arr[3][5] = { {1,2,3,4,5}, {2,3,4,5,6},{3,4,5,6,7} };
+//	test(arr, 3, 5);
+//	return 0;
+//}
+
+//#include <stdio.h>
+//void test(int (*p)[5], int r, int c)
+//{
+//	int i = 0;
+//	int j = 0;
+//	for (i = 0; i < r; i++)
+//	{
+//		for (j = 0; j < c; j++)
+//		{
+//			printf("%d ", *(*(p + i) + j));
+//			//*(p+i)和*(arr+i)等价，可以直接写成arr[i]
+//			//arr[i]在二维数组里是一维数组的数组名，即一行里一维数组的第一个元素
+//			//再+j就是找到这一行里的具体一个元素，然后解引用，其实也就等价于arr[i][j]
+//		}
+//		printf("\n");
+//	}
+//}
+//int main()
+//{
+//	int arr[3][5] = { {1,2,3,4,5}, {2,3,4,5,6},{3,4,5,6,7} };
+//	test(arr, 3, 5);
+//	return 0;
+//}
+
+
+//#include <stdio.h>
+//void test()
+//{
+//	printf("hehe\n");
+//}
+//int main()
+//{
+//	printf("test:  %p\n", test);
+//	printf("&test: %p\n", &test);
+//	return 0;
+//}
+
+
+//void test()
+//{
+//	printf("hehe\n");
+//}
+//
+//void (*pf1)() = &test;
+//void (*pf2)() = test;
+//
+//int Add(int x, int y)
+//{
+//	return x + y;
+//}
+//
+//int(*pf3)(int, int) = Add;
+//int(*pf3)(int x, int y) = &Add;//x和y写上或者省略都是可以的
+
+
+#include <stdio.h>
+int Add(int x, int y)
+{
+	return x + y;
+}
 int main()
 {
-	int arr1[] = { 1,2,3,4,5 };
-	int arr2[] = { 2,3,4,5,6 };
-	int arr3[] = { 3,4,5,6,7 };
-	//数组名是数组首元素的地址，类型是int*，所以可以存放在parr数组中
-	int* parr[3] = { arr1, arr2, arr3 };
-	int i = 0;
-	int j = 0;
-	for (i = 0; i < 3; i++)
-	{
-		for (j = 0; j < 5; j++)
-		{
-			printf("%d ", parr[i][j]);
-		}
-		printf("\n");
-	}
+	int(*pf3)(int, int) = Add;
+	printf("%d\n", (*pf3)(2, 3));//5
+	printf("%d\n", pf3(3, 5));//8
+	//解不解引用都可以，因为pf3在这里等价于Add
+   //我们之前都可以用Add(a,b)直接调用，所以直接用pf3(a,b)肯定也可以。
 	return 0;
 }
