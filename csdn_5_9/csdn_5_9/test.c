@@ -260,77 +260,107 @@
 //}
 
 
-#include<stdio.h>
+//#include<stdio.h>
+//
+//int Add(int x, int y)
+//{
+//	return x + y;
+//}
+//int Sub(int x, int y)
+//{
+//	return x - y;
+//}
+//int Mul(int x, int y)
+//{
+//	return x * y;
+//}
+//int Div(int x, int y)
+//{
+//	return x / y;
+//}
+//
+////函数的参数是函数指针，可以接收不同函数的地址
+////接收的地址不同，调用的函数就不同
+////这个函数根据参数的不同就能实现不同的功能
+//void calc(int(*pa)(int, int))
+//{
+//	int ret = 0;
+//	int x = 0;
+//	int y = 0;
+//	printf("即将进行运算，请输入操作数：");
+//	scanf("%d %d", &x, &y);
+//	ret = pa(x, y);
+//	printf("%d\n", ret);
+//}
+//
+//void menu()
+//{
+//	printf("****************************\n");
+//	printf("**1.Add              2.Sub**\n");
+//	printf("**3.Mul              4.Div**\n");
+//	printf("*********  0.exit  *********\n");
+//	printf("****************************\n");
+//}
+//
+//int main()
+//{
+//	int input = 0;
+//	do
+//	{
+//		menu();
+//		printf("请选择：");
+//		scanf("%d", &input);
+//		switch (input)
+//		{
+//		case 1:
+//			calc(Add);
+//			break;
+//		case 2:
+//			calc(Sub);
+//			break;
+//		case 3:
+//			calc(Mul);
+//			break;
+//		case 4:
+//			calc(Div);
+//			break;
+//		case 0:
+//			printf("已退出计算机程序\n");
+//			break;
+//		default:
+//			printf("选择错误\n");
+//			break;
+//		}
+//	} while (input);
+//  return 0;
+//}
 
-int Add(int x, int y)
-{
-	return x + y;
-}
-int Sub(int x, int y)
-{
-	return x - y;
-}
-int Mul(int x, int y)
-{
-	return x * y;
-}
-int Div(int x, int y)
-{
-	return x / y;
-}
 
-//函数的参数是函数指针，可以接收不同函数的地址
-//接收的地址不同，调用的函数就不同
-//这个函数根据参数的不同就能实现不同的功能
-void calc(int(*pa)(int, int))
-{
-	int ret = 0;
-	int x = 0;
-	int y = 0;
-	printf("即将进行运算，请输入操作数：");
-	scanf("%d %d", &x, &y);
-	ret = pa(x, y);
-	printf("%d\n", ret);
-}
 
-void menu()
-{
-	printf("****************************\n");
-	printf("**1.Add              2.Sub**\n");
-	printf("**3.Mul              4.Div**\n");
-	printf("*********  0.exit  *********\n");
-	printf("****************************\n");
-}
 
+//#include<stdio.h>
+//int main()
+//{
+//	int a = 10;
+//	printf("%d\n", sizeof(a));//4
+//	printf("%d\n", sizeof (a+3.14));//8
+//	//sizeof中表达式不计算
+//	//3.14是double类型，a是int类型
+//	//a要进行算术转换为double类型，所有最后结果还是double类型
+//	printf("%d\n", sizeof(int));//4
+//	return 0;
+//}
+
+
+#include <stdio.h>
+#include<string.h>
 int main()
 {
-	int input = 0;
-	do
-	{
-		menu();
-		printf("请选择：");
-		scanf("%d", &input);
-		switch (input)
-		{
-		case 1:
-			calc(Add);
-			break;
-		case 2:
-			calc(Sub);
-			break;
-		case 3:
-			calc(Mul);
-			break;
-		case 4:
-			calc(Div);
-			break;
-		case 0:
-			printf("已退出计算机程序\n");
-			break;
-		default:
-			printf("选择错误\n");
-			break;
-		}
-	} while (input);
-  return 0;
+	char arr1[3] = { 'a', 'b', 'c' };
+	char arr2[] = "abc";//字符串后隐藏了一个\0;
+	printf("%d\n", strlen(arr1));//随机值
+	printf("%d\n", strlen(arr2));//3
+	printf("%d\n", sizeof(arr1));//3
+	printf("%d\n", sizeof(arr2));//4
+	return 0;
 }
