@@ -352,15 +352,96 @@
 //}
 
 
+//#include <stdio.h>
+//#include<string.h>
+//int main()
+//{
+//	char arr1[3] = { 'a', 'b', 'c' };
+//	char arr2[] = "abc";//字符串后隐藏了一个\0;
+//	printf("%d\n", strlen(arr1));//随机值
+//	printf("%d\n", strlen(arr2));//3
+//	printf("%d\n", sizeof(arr1));//3
+//	printf("%d\n", sizeof(arr2));//4
+//	return 0;
+//}
+
+
+
+//#include<stdio.h>
+//#include<string.h>
+//
+//int main()
+//{
+//	const char* str = "abcdef";
+//	printf("%zd\n", strlen(str));//6
+//	return 0;
+//}
+
 #include <stdio.h>
-#include<string.h>
+#include <string.h>
+
 int main()
 {
-	char arr1[3] = { 'a', 'b', 'c' };
-	char arr2[] = "abc";//字符串后隐藏了一个\0;
-	printf("%d\n", strlen(arr1));//随机值
-	printf("%d\n", strlen(arr2));//3
-	printf("%d\n", sizeof(arr1));//3
-	printf("%d\n", sizeof(arr2));//4
+	char arr1[20] = "hello";
+	char arr2[] = "world";
+	char* p = strcat(arr1, arr2);
+	printf("%s\n", p);
+	printf("%s\n", arr1);
+	//两种打印方式都可以
 	return 0;
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+//int main()
+//{
+//	char arr1[20] = { 0 };
+//	char arr2[] = "hello";
+//	char*p=strcpy(arr1, arr2);
+//	printf("%s\n", p);
+//	printf("%s\n", arr1);
+//	//两种打印方式都可以
+//	return 0;
+//}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+//int main()
+//{
+//	const char* str1 = "abcdef";
+//	const char* str2 = "bbb";
+//	if (strlen(str2) - strlen(str1) > 0)
+//	{
+//		printf("str2>str1\n");
+//	}
+//	else
+//	{
+//		printf("srt2<str1\n");
+//	}
+//	return 0;
+//}
