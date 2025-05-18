@@ -132,7 +132,7 @@
 //	return 0;
 //}
 
-#include <stdio.h>
+//#include <stdio.h>
 //int main()
 //{
 //	char str1[] = "hello bit.";
@@ -377,22 +377,39 @@
 //	return 0;
 //}
 
-#include <stdio.h>
-#include <string.h>
+//#include <stdio.h>
+//#include <string.h>
+//
+//int main()
+//{
+//	char arr1[20] = "hello";
+//	char arr2[] = "world";
+//	char* p = strcat(arr1, arr2);
+//	printf("%s\n", p);
+//	printf("%s\n", arr1);
+//	//两种打印方式都可以
+//	return 0;
+//}
 
-int main()
-{
-	char arr1[20] = "hello";
-	char arr2[] = "world";
-	char* p = strcat(arr1, arr2);
-	printf("%s\n", p);
-	printf("%s\n", arr1);
-	//两种打印方式都可以
-	return 0;
-}
 
 
 
+//#include<stdio.h>
+//#include<string.h>
+//
+//int main()
+//{
+//	char arr1[] = "abcdef";
+//	char arr2[] = "abcd";
+//	int ret=strcmp(arr1, arr2);
+//	if (ret > 0)
+//		printf("arr1 > arr2\n");
+//	else if (ret < 0)
+//		printf("arr1 < arr2\n");
+//	else
+//		printf("arr1 == arr2\n");
+//	return 0;
+//}
 
 
 
@@ -444,4 +461,114 @@ int main()
 //		printf("srt2<str1\n");
 //	}
 //	return 0;
+//}
+
+
+
+//#include<stdio.h>
+//#include<string.h>
+//int main()
+//{
+//	char arr[] = "huangqirui@yuan.com";
+//	const char* sep = "@ .";//将@和.作为分隔符
+//	const char* str = NULL;
+//
+//	char buf[30] = { 0 };
+//	strcpy(buf, arr);
+//	//将arr中的字符串拷贝到buf中，对buf的内容进行切割
+//	for (str = strtok(buf, sep);str != NULL;str = strtok(NULL, sep))
+//	{
+//		printf("%s\n", str);
+//	}
+//	return 0;
+//}
+
+
+
+//
+//#include <errno.h>
+//#include <string.h>
+//#include <stdio.h>
+//我们打印⼀下0~10这些错误码对应的信息
+//int main()
+//{
+//	int i = 0;
+//	for (i = 0; i <= 10; i++) {
+//		printf("%d.%s\n", i, strerror(i));
+//	}
+//	return 0;
+//}
+
+
+
+
+
+
+
+//int main()
+//{
+//	char arr1[] = "abcdef";
+//	char arr2[] = "abcdqw";
+//	int ret=strncmp(arr1, arr2,5);
+//	if(ret>0)
+//	  printf(">\n");
+//	else if(ret<0)
+//	  printf("<\n");
+//	else
+//	  printf("=\n");
+//	return 0;
+//}
+
+
+
+
+//#include <stdio.h>
+//#include <string.h>
+//#include <errno.h>
+//int main()
+//{
+//	FILE* pFile;
+//	pFile = fopen("unexist.ent", "r");
+//	if (pFile == NULL)
+//		perror("Error opening file unexist.ent");
+//	return 0;
+//}
+
+
+#include <stdio.h>
+#include <string.h>
+#include <errno.h>
+int main()
+{
+	//C语言可以打开文件
+	//fopen
+	//如果以读的形式打开文件，文件是必须要存在的，如果文件不存在，则打开文件失败
+	//fopen函数就会将错误码放在errno
+	//同时函数就会返回NULL
+	FILE* pFile;
+	pFile = fopen("unexist.ent", "r");
+	if (pFile == NULL)
+		printf("Error opening file unexist.ent: %s\n", strerror(errno));
+	return 0;
+}
+
+
+
+
+
+
+
+
+
+
+
+//int main()
+//{
+//	char arr1[] = "heheabcdefabcdef";
+//	char arr2[] = "def";
+//	char* p = strstr(arr1, arr2);
+//	if (p != NULL)
+//		printf("找到了，%s\n", p);
+//	else
+//		printf("找不到\n");
 //}
