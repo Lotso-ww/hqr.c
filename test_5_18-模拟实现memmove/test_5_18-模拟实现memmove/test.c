@@ -31,7 +31,7 @@ int main()
 	my_memmove(arr + 2, arr, 20);
 	for (int i = 0;i < 10;i++)
 	{
-		printf("%d", arr[i]);
+		printf("%d ", arr[i]);
 	}
 	
 	return 0;
