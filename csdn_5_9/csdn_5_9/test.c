@@ -535,24 +535,55 @@
 //}
 
 
-#include <stdio.h>
-#include <string.h>
-#include <errno.h>
-int main()
-{
-	//C语言可以打开文件
-	//fopen
-	//如果以读的形式打开文件，文件是必须要存在的，如果文件不存在，则打开文件失败
-	//fopen函数就会将错误码放在errno
-	//同时函数就会返回NULL
-	FILE* pFile;
-	pFile = fopen("unexist.ent", "r");
-	if (pFile == NULL)
-		printf("Error opening file unexist.ent: %s\n", strerror(errno));
-	return 0;
-}
+//#include <stdio.h>
+//#include <string.h>
+//
+//int main()
+//{
+//	int arr1[20] = {0};
+//	int arr2[] = { 1,2,3,4,5,6,7,8,9,10 };
+//	memcpy(arr1, arr2, 20);//复制了5个，剩下的补0;
+//	for (int i = 0;i < 10;i++)
+//	{
+//		printf("%d ", arr1[i]);
+//	}
+//	return 0;
+//}
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+//#include <errno.h>
+//int main()
+//{
+//	//C语言可以打开文件
+//	//fopen
+//	//如果以读的形式打开文件，文件是必须要存在的，如果文件不存在，则打开文件失败
+//	//fopen函数就会将错误码放在errno
+//	//同时函数就会返回NULL
+//	FILE* pFile;
+//	pFile = fopen("unexist.ent", "r");
+//	if (pFile == NULL)
+//		printf("Error opening file unexist.ent: %s\n", strerror(errno));
+//	return 0;
+//}
+//
+//
 
 
 
@@ -571,4 +602,94 @@ int main()
 //		printf("找到了，%s\n", p);
 //	else
 //		printf("找不到\n");
+//}
+
+
+
+
+
+//#include <stdio.h>
+//#include <string.h>
+//int main()
+//{
+//	int arr1[] = { 1,2,3,4,5,6,7,8,9,10 };
+//	memmove(arr1 + 2, arr1, 20);
+//	int i = 0;
+//	for (i = 0; i < 10; i++)
+//	{
+//		printf("%d ", arr1[i]);
+//	}
+//	return 0;
+//}
+
+
+
+#include <stdio.h>
+#include <string.h>
+
+
+//int main()
+//{
+//	int arr1[] = { 0 };
+//	memset(arr1, 1, 40);
+//	return 0;
+//}
+//
+
+
+
+#include <stdio.h>
+#include <string.h>
+
+int main()
+{
+	int arr1[] = { 1,2,3,4,5,6,7,8,9,10 };
+	int arr2[] = { 1,2,3,4,6,7,8,9,10,11 };
+	int n = memcmp(arr1, arr2, 19);
+	if (n > 0)
+		printf("arr1>arr2");
+	else if (n < 0)
+		printf("arr1<arr2");
+	else
+		printf("arr1==arr2");
+	return 0;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+//int main()
+//{
+//	char buffer1[] = "DWgaOtP12df0";
+//	char buffer2[] = "DWGAOTP12DF0";
+//	int n;
+//	n = memcmp(buffer1, buffer2, sizeof(buffer1));
+//	if (n > 0)
+//		printf("'%s' is greater than '%s'.\n", buffer1, buffer2);
+//	else if (n < 0)
+//		printf("'%s' is less than '%s'.\n", buffer1, buffer2);
+//	else
+//		printf("'%s' is the same as '%s'.\n", buffer1, buffer2);
+//	return 0;
+//}
+//
+
+
+
+
+//int main()
+//{
+//	char str[] = "hello world";
+//	memset(str, 'x', 6);
+//	printf(str);
+//	return 0;
 //}
