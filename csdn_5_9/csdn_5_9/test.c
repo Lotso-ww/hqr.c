@@ -638,23 +638,33 @@
 
 
 
-#include <stdio.h>
-#include <string.h>
+//#include <stdio.h>
+//#include <string.h>
+//
+//int main()
+//{
+//	int arr1[] = { 1,2,3,4,5,6,7,8,9,10 };
+//	int arr2[] = { 1,2,3,4,6,7,8,9,10,11 };
+//	int n = memcmp(arr1, arr2, 19);
+//	if (n > 0)
+//		printf("arr1>arr2");
+//	else if (n < 0)
+//		printf("arr1<arr2");
+//	else
+//		printf("arr1==arr2");
+//	return 0;
+//}
 
+#include <stdio.h>
 int main()
 {
-	int arr1[] = { 1,2,3,4,5,6,7,8,9,10 };
-	int arr2[] = { 1,2,3,4,6,7,8,9,10,11 };
-	int n = memcmp(arr1, arr2, 19);
-	if (n > 0)
-		printf("arr1>arr2");
-	else if (n < 0)
-		printf("arr1<arr2");
-	else
-		printf("arr1==arr2");
+	unsigned int i;//无符号整型恒大于0，所以条件一直成立
+	for (i = 9; i >= 0; i--)
+	{
+		printf("%u\n", i);
+	}
 	return 0;
 }
-
 
 
 
