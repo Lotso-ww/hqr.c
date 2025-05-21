@@ -655,16 +655,16 @@
 //	return 0;
 //}
 
-#include <stdio.h>
-int main()
-{
-	unsigned int i;//无符号整型恒大于0，所以条件一直成立
-	for (i = 9; i >= 0; i--)
-	{
-		printf("%u\n", i);
-	}
-	return 0;
-}
+//#include <stdio.h>
+//int main()
+//{
+//	unsigned int i;//无符号整型恒大于0，所以条件一直成立
+//	for (i = 9; i >= 0; i--)
+//	{
+//		printf("%u\n", i);
+//	}
+//	return 0;
+//}
 
 
 
@@ -703,3 +703,13 @@ int main()
 //	printf(str);
 //	return 0;
 //}
+
+
+
+
+#include <stdio.h>
+int main()
+{
+	int a = 0x11223344;
+	return 0;
+}

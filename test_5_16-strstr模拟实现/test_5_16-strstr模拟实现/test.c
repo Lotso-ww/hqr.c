@@ -11,7 +11,7 @@ char* my_strstr(const char* str1, const char* str2)
 	char* s2 = NULL;
 
 	if (*str2 == '\0')
-		return (char*)s1;
+		return (char*)str1;
 
 	while (*p)
 	{
