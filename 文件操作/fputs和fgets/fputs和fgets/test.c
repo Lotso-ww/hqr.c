@@ -2,7 +2,7 @@
 #include<stdio.h>
 
 
-// fputs
+////fputs函数演示
 //int main()
 //{
 //	FILE* ps = fopen("data.txt", "w");
@@ -22,7 +22,7 @@
 //}
 
 
-// fgets
+//// fgets函数演示，假设文件里还是上面fputs函数写的
 //int main()
 //{
 //	FILE* fp = fopen("data.txt", "r");
@@ -33,10 +33,10 @@
 //	}
 //	char arr1[] = "*************";
 //	/*char* f = fgets(arr1, sizeof(arr1), fp);
-//	fputs(f, stdout);*///abc
+//	fputs(f, stdout);*///全部打印出来abc
 //
-//	char*p=fgets(arr1,2, fp);
-//	fputs(p,stdout);//a
+//	char*p=fgets(arr1,2, fp);//实际是num-1个
+//	fputs(p,stdout);//所以是a
 //
 //	//不再使用文件时，需要关闭文件
 //	fclose(fp);
@@ -46,7 +46,7 @@
 
 
 
-//把abc\n def全读出来，调试着看,打印出来
+//把abc\n def全读出来，调试着看并打印在屏幕上
 #include <stdio.h>
 int main()
 {
@@ -59,9 +59,11 @@ int main()
 	char arr1[] = "*************";
 	char*p=fgets(arr1, sizeof(arr1), fp);
 	fputs(p, stdout);
+
 	char arr2[] = "*************";
 	char* f = fgets(arr2, sizeof(arr1), fp);
 	fputs(f, stdout);
+
 	//不再使用文件时，需要关闭文件
 	fclose(fp);
 	fp = NULL; //将指针置为NULL,避免成为野指针。

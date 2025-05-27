@@ -1,7 +1,7 @@
 #define _CRT_SECURE_NO_WARNINGS
 #include<stdio.h>
 
-// fprintf
+//// fprintf函数演示
 //struct stu
 //{
 //	char name[30];
@@ -27,7 +27,7 @@
 //}
 
 
-//fsanf
+//fsanf函数演示
 struct stu
 {
 	char name[30];
