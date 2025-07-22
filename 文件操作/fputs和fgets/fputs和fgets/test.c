@@ -68,4 +68,4 @@ int main()
 	fclose(fp);
 	fp = NULL; //将指针置为NULL,避免成为野指针。
 	return 0;
-}
+}//
