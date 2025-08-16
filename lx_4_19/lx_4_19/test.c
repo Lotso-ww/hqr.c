@@ -156,7 +156,7 @@ void init(int arr[], int sz, int set)
 	{
 		arr[i] = set;
 	 }
-}
+}//
 void print(int arr[], int sz)
 {
 	int i = 0;
